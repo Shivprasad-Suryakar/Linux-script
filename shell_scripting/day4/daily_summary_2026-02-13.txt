@@ -1,0 +1,19 @@
+============================================
+       DAILY LOG ANALYSIS REPORT
+============================================
+Date of Analysis:  Fri Feb 13 09:34:39 PM IST 2026
+Log File Name:     log_analyzer.sh
+Total Lines:       57
+Total Errors:      6
+--------------------------------------------
+
+[TOP 5 ERROR MESSAGES]
+      1 ' '{print $NF}' | sort | uniq -c | sort -rn | head -5
+      1     # grep errors -> remove timestamps/dates (optional) -> sort -> count unique
+      1 ERROR_COUNT=$(grep -Ei "ERROR|Failed" "$LOG_FILE" | wc -l)
+      1     echo "Total Errors:      $ERROR_COUNT"
+      1     echo "Error: File '$LOG_FILE' not found!"
+
+[CRITICAL EVENTS]
+41:    echo -e "\n[CRITICAL EVENTS]"
+43:    grep -n "CRITICAL" "$LOG_FILE" || echo "No critical events found."

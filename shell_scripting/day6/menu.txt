@@ -1,0 +1,4 @@
+1,Burger,150
+2,Pizza,300
+3,Salad,120
+4,Soda,50
